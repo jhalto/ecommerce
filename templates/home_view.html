@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  
+ {% for object in objects %}
+  <h1>{{object.id}} {{object.title}} {{object.price}}</h1>
+    {% if object.des %}
+    <p> <a href="products/{{object.id}}">{{object.des}}</a> </p>
+    {% else %}
+    <p> No description </p>
+    {% endif %}
+  {% endfor %}
+{% endblock content %}

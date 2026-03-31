@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% if product %}
+<h1> {{product.title}} {{product.price}}</h1>
+{% else %}
+ <h1>No Product Find</h1>
+{% endif %}
+{% endblock content %}
