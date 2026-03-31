@@ -19,9 +19,13 @@ from django.urls import path
 from . views import home_view
 from products.views import product_details_view
 from products.views import product_search_view
+from products.views import product_search_view
+from products.views import product_create_view
 urlpatterns = [
     path('', home_view),
     path('products/', product_search_view),
+    path('products/create/', product_create_view),
     path('products/<int:id>', product_details_view),
+    
     path('admin/', admin.site.urls),
 ]
