@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% if not request.user.is_authenticated %}
+
+
+<div style="margin-top: 30px;">
+    <form method="post" name="login">
+        {% csrf_token %}
+        <div style="margin-top: 30px;">
+            <label>Email</label>
+        </div>
+        <div style="margin-top: 30px;">
+            <input type="text" name="userName" placeholder="User Name">
+        </div>
+        <div><label>Password</label></div>
+        <div style="margin-top: 30px;">
+
+            <input type="password" name="password" placeholder="Password">
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button type="submit"> Login </button>
+        </div>
+    </form>
+</div>
+{% else %}
+<h1>You are already login.... wanna <a href="/logout">logout?</a> </h1>
+{% endif %}
+
+
+{% if error %}
+<h1>{{error}}</h1>
+{% endif %}
+
+
+{% endblock content %}
